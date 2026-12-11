@@ -5,15 +5,6 @@ log:
   level: info
 
 proxies:
-  - name: "ali-vless-443"
-    type: vless
-    server: 38.244.1.82
-    port: 443
-    uuid: 8df74a38-74ba-4996-9b6a-7ccd0d3695d9
-    tls: true
-    skip-cert-verify: true
-    server-name: www.microsoft.com
-    udp: true
   - name: "ali-vmess-8443"
     type: vmess
     server: 38.244.1.82
@@ -30,7 +21,6 @@ proxy-groups:
   - name: "PROXY"
     type: url-test
     proxies:
-      - ali-vless-443
       - ali-vmess-8443
     url: https://www.google.com/generate_204
     interval: 600
