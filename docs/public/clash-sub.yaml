@@ -5,23 +5,17 @@ log:
   level: info
 
 proxies:
-  - name: "ali-vmess-8443"
-    type: vmess
+  - name: "ali-socks5-1081"
+    type: socks
     server: 38.244.1.82
-    port: 8443
-    uuid: 8df74a38-74ba-4996-9b6a-7ccd0d3695d9
-    alterId: 0
-    cipher: auto
-    tls: true
-    skip-cert-verify: true
-    server-name: www.microsoft.com
+    port: 1081
     udp: true
 
 proxy-groups:
   - name: "PROXY"
     type: url-test
     proxies:
-      - ali-vmess-8443
+      - ali-socks5-1081
     url: https://www.google.com/generate_204
     interval: 600
     lazy: true
