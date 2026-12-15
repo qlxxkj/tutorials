@@ -6,7 +6,7 @@ log:
 
 proxies:
   - name: "ali-socks5-1081"
-    type: socks
+    type: socks5
     server: 38.244.1.82
     port: 1081
     udp: true
