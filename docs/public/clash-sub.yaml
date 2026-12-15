@@ -5,17 +5,20 @@ log:
   level: info
 
 proxies:
-  - name: "ali-socks5-1081"
-    type: socks5
+  - name: "ali-vmess-10443"
+    type: vmess
     server: 38.244.1.82
-    port: 1081
+    port: 10443
+    uuid: 8df74a38-74ba-4996-9b6a-7ccd0d3695d9
+    alterId: 0
+    cipher: auto
     udp: true
 
 proxy-groups:
   - name: "PROXY"
     type: url-test
     proxies:
-      - ali-socks5-1081
+      - ali-vmess-10443
     url: https://www.google.com/generate_204
     interval: 600
     lazy: true
@@ -26,18 +29,5 @@ rules:
   - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
-  - DOMAIN-KEYWORD,baidu,DIRECT
-  - DOMAIN-KEYWORD,taobao,DIRECT
-  - DOMAIN-KEYWORD,alibaba,DIRECT
-  - DOMAIN-KEYWORD,qq.com,DIRECT
-  - DOMAIN-KEYWORD,weixin,DIRECT
-  - DOMAIN-KEYWORD,wechat,DIRECT
-  - DOMAIN-KEYWORD,163.com,DIRECT
-  - DOMAIN-KEYWORD,126.com,DIRECT
-  - DOMAIN-KEYWORD,sohu.com,DIRECT
-  - DOMAIN-KEYWORD,zhihu,DIRECT
-  - DOMAIN-KEYWORD,jd.com,DIRECT
-  - DOMAIN-KEYWORD,sina.com,DIRECT
-  - DOMAIN-SUFFIX,cn,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,PROXY
