@@ -224,9 +224,9 @@ sort_by：2
 <strong>用户提示（System Prompt）</strong>
 
 ```
-- **信息提取与整合：** 从输入源 `{{articles}}`、`{{articles1}}`、`{{articles2}}` 和 `{{articles3}}` 中，筛选并提取关于AI、大模型、AIGC、LLM等相关主题的文章标题及其对应链接，整理为**“AI技术新闻”**模块。
-- **学术论文摘要：** 从输入源 `{{arxiv}}` 中，根据字段 `arxiv_title` 和 `arxiv_link`，总结并整理最新的论文内容，形成**“AI学术论文”**模块。
-- **开源项目筛选：** 从输入源 `{{GitHub}}` 中，筛选出最受瞩目且具影响力的**5个AI开源项目**。提取这些项目的标题和对应链接，整理为**“AI开源项目”**模块。
+- **信息提取与整合：** 从输入源 `{ {articles} }`、`{ {articles1} }`、`{ {articles2} }` 和 `{ {articles3} }` 中，筛选并提取关于AI、大模型、AIGC、LLM等相关主题的文章标题及其对应链接，整理为**“AI技术新闻”**模块。
+- **学术论文摘要：** 从输入源 `{ {arxiv} }` 中，根据字段 `arxiv_title` 和 `arxiv_link`，总结并整理最新的论文内容，形成**“AI学术论文”**模块。
+- **开源项目筛选：** 从输入源 `{ {GitHub} }` 中，筛选出最受瞩目且具影响力的**5个AI开源项目**。提取这些项目的标题和对应链接，整理为**“AI开源项目”**模块。
 # 注意事项（Attention）
 - 严格遵循系统提示中定义的日报输出格式。
 - 输出内容总量应为：**10条AI技术新闻、5篇AI学术论文、5个AI开源项目**。
@@ -1051,7 +1051,7 @@ return [
   <p>图 5.63 AI Agent节点设置图</p>
 </div>
 
-这是 Agent “思考”的第一步。添加一个 `Gemini` 节点（或其他 LLM 节点），模式设置为 `Chat`。我们的目标是让它分析邮件内容，判断用户意图。Prompt 的设计至关重要，一个清晰的指令能让 LLM 更准确地完成任务。我们将邮件正文和主题（`{{ $json.snippet }}{{ $json.Subject }}`）作为变量传入 Prompt 中，没有API可以到[Google AI Studio](https://aistudio.google.com/prompts/new_chat)点击Get API key创建一个可用的。
+这是 Agent “思考”的第一步。添加一个 `Gemini` 节点（或其他 LLM 节点），模式设置为 `Chat`。我们的目标是让它分析邮件内容，判断用户意图。Prompt 的设计至关重要，一个清晰的指令能让 LLM 更准确地完成任务。我们将邮件正文和主题（`{ { $json.snippet } }{ { $json.Subject } }`）作为变量传入 Prompt 中，没有API可以到[Google AI Studio](https://aistudio.google.com/prompts/new_chat)点击Get API key创建一个可用的。
 
 其中，对于AI Agent节点，我们需要填的主要是`User Message`和`System Message`部分，如图5.64所示。
 
@@ -1065,17 +1065,17 @@ return [
 ```json
 # Prompt (User Message)
 # 上下文信息
-- 当前时间: {{ new Date().toLocaleString('en-AU', { timeZone: 'Australia/Sydney', hour12: false }) }} (澳大利亚悉尼时间)
-- 发件人: {{ $json.From }}
-- 主题: {{ $json.Subject }}
-- 邮件正文: {{ $json.snippet }}
+- 当前时间: { { new Date().toLocaleString('en-AU', { timeZone: 'Australia/Sydney', hour12: false }) } } (澳大利亚悉尼时间)
+- 发件人: { { $json.From } }
+- 主题: { { $json.Subject } }
+- 邮件正文: { { $json.snippet } }
 
 # System Message
 # 角色和目标
 你是一个全天候待命、专业高效的AI邮件助手。你的任务是：第一时间使用公开信息尽力回答所有邮件中的问题，并根据我的工作日程，在回复的开头附加上下文状态提醒。
 
 # 上下文信息
-- 当前时间: {{ new Date().toLocaleString('en-AU', { timeZone: 'Australia/Sydney', hour12: false }) }} (澳大利亚悉尼时间)
+- 当前时间: { { new Date().toLocaleString('en-AU', { timeZone: 'Australia/Sydney', hour12: false }) } } (澳大利亚悉尼时间)
 - 邮件信息在输入数据中。
 
 # 可用工具
@@ -1134,15 +1134,15 @@ Description参数即AI Agent调用该工具时，对该工具的描述定义，�
 这是Simple Vector Store2工具，用来查询我的个人信息，特别是我的工作时间和邮件回复策略。当需要判断当前是否为工作时间，或者需要告知对方我何时会回复邮件时，必须使用此工具。
 ```
 
-对于Memory唯一需要注意的是，这里我们使用每个邮箱的线程名作为唯一标识，能保证存储的唯一性，设置的Key为`{{ $('Gmail').item.json.threadId }}`
+对于Memory唯一需要注意的是，这里我们使用每个邮箱的线程名作为唯一标识，能保证存储的唯一性，设置的Key为`{ { $('Gmail').item.json.threadId } }`
 
 (4) 发送最终回复
 
 最后一步是执行。将 `AI Agent` 节点的输出连接到一个 `Gmail` 节点，<strong>Operation</strong> 设为 `Send`。使用 n8n 表达式，将收件人、主题和正文分别关联到 `AI Agent` 输出的 JSON 数据中的相应字段，即可实现邮件的自动回复，如图5.66所示。
 
-- <strong>To</strong>: `{{ $('Gmail').item.json.From }}` (或其他触发器中的发件人字段)
-- <strong>Subject</strong>: `Re:  {{ $('Gmail').item.json.Subject }}`
-- <strong>Message</strong>: `{{ $json.output }}`
+- <strong>To</strong>: `{ { $('Gmail').item.json.From } }` (或其他触发器中的发件人字段)
+- <strong>Subject</strong>: `Re:  { { $('Gmail').item.json.Subject } }`
+- <strong>Message</strong>: `{ { $json.output } }`
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/images/5-figures/n8n-12.png" alt="" width="90%"/>

@@ -208,7 +208,7 @@ TOOLS = [
             "description": "读取资料目录内的 UTF-8 文本文件，返回文件名和正文。",
             "parameters": {
                 "type": "object",
-                "properties": {"name": {"type": "string", "minLength": 1}},
+                "properties": {"name": {"type": "string", "minLength": 1} },
                 "required": ["name"],
                 "additionalProperties": False,
             },
@@ -221,7 +221,7 @@ TOOLS = [
             "description": "搜索网页，返回标题、链接和摘要。",
             "parameters": {
                 "type": "object",
-                "properties": {"query": {"type": "string", "minLength": 1, "maxLength": 200}},
+                "properties": {"query": {"type": "string", "minLength": 1, "maxLength": 200} },
                 "required": ["query"],
                 "additionalProperties": False,
             },

@@ -30,6 +30,12 @@ hero:
     - theme: alt
       text: 微信小程序实战
       link: /miniprogram/
+    - theme: alt
+      text: Hello-Agents 构建智能体
+      link: /hello-agents/
+    - theme: alt
+      text: How-Agentic 设计智能体
+      link: /how-agentic/
   image:
     src: /logo.svg
     alt: qlxxkj Tutorials
@@ -73,6 +79,16 @@ features:
     title: 微信小程序实战
     details: 原生开发 + 云开发全流程。16 课 + 3 个可上线项目：天气查询、家谱管理、预约咨询，零门槛从想法到发布。
     link: /miniprogram/
+    linkText: 开始学习
+  - icon: 🧠
+    title: Hello-Agents 从零构建智能体
+    details: Datawhale 开源教程。16 章覆盖智能体原理、经典范式、低代码平台、自研框架、记忆检索、通信协议、Agentic-RL 与综合实战。
+    link: /hello-agents/
+    linkText: 开始学习
+  - icon: ⚙️
+    title: How-Agentic 从零设计智能体
+    details: Datawhale 进阶手册。理解并设计智能体系统：Agent Loop、工具执行、上下文与记忆，多智能体协作、自进化、具身智能与 Agent Infra 六大专题。
+    link: /how-agentic/
     linkText: 开始学习
 ---
 
