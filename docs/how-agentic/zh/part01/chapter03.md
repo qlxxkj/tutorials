@@ -58,7 +58,7 @@ tool       对应 read-b：总预算约 1500 元，第二天 17:00 前返回…�
 
 与此同时，工具定义会随请求单独提供，用于向模型说明可以调用哪些能力，而 `tool` 消息保存的则是工具执行后已经拿到的结果。例如，搜索工具的定义告诉模型如何发起查询，搜索返回的景点资料才是回答问题的依据。
 
-![旅行任务、文件返回与工具定义汇入一次请求，外部资料经读取后才参与模型判断](/how-agentic/assets/chapter03/zh/03-01_%E6%B6%88%E6%81%AF%E4%B8%8E%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%B9%89-a9305e6e.svg)
+![旅行任务、文件返回与工具定义汇入一次请求，外部资料经读取后才参与模型判断](../../assets/chapter03/zh/03-01_%E6%B6%88%E6%81%AF%E4%B8%8E%E5%B7%A5%E5%85%B7%E5%AE%9A%E4%B9%89-a9305e6e.svg)
 
 <em>图 3-1 旅行助手的一次输入。消息列表保存要求、任务、工具调用及返回结果，工具定义另行说明可请求的能力。文件经过程序读取，返回内容进入消息列表后，才能参与模型判断。图中合并展示两份文件的读取调用与结果。</em>
 
@@ -163,15 +163,15 @@ def split_turns(history):
 
 图 3-2 将消息转换为模型输入的过程展开为三步：先由结构化消息保存角色与正文，再由聊天模板插入角色和结束标记，最后通过分词编码生成 token 序列。如果只保留正文而丢失边界标记，就会破坏原有的来源与轮次结构。
 
-![消息展开为序列](/how-agentic/assets/chapter03/zh/3-2_03-02_%E6%B6%88%E6%81%AF%E6%A8%A1%E6%9D%BF%E4%B8%8E%E5%88%86%E8%AF%8D%E7%BC%96%E7%A0%81-7b39887f.png)
+![消息展开为序列](../../assets/chapter03/zh/3-2_03-02_%E6%B6%88%E6%81%AF%E6%A8%A1%E6%9D%BF%E4%B8%8E%E5%88%86%E8%AF%8D%E7%BC%96%E7%A0%81-7b39887f.png)
 
 <em>图 3-2 从结构化消息到 token 序列。紫色表示角色标记，蓝色表示正文，灰色表示消息结束标记。标记写法与切分方式均为示意，具体形式由模型的聊天模板与分词器决定。</em>
 
-> <strong>[实验 3-1：文本长度与 token 长度。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter03/3-1_tokenization/README.md)</strong>
+> <strong>[实验 3-1：文本长度与 token 长度。](../../../code/chapter03/3-1_tokenization/README.md)</strong>
 >
 > 比较正文与消息模板的 token 数，再观察同一 JSON 改变排版后的计数，理解字符长度、内容表示与模型输入长度的关系。
 >
-> 环境准备、运行步骤与结果查看见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter03/3-1_tokenization/README.md)。
+> 环境准备、运行步骤与结果查看见配套[实验指南](../../../code/chapter03/3-1_tokenization/README.md)。
 
 ### 3.3.2 预算与预留空间
 
@@ -280,7 +280,7 @@ def read(key):
 
 图 3-3 展示了归档与回读如何衔接当前输入：被移出输入的完整正文保存在外部归档中，模型依据预览和归档标识发起回读请求，取回的原文随即进入下一轮判断。
 
-![完整历史与原文归档保存在外部，当前约束与选中交互进入输入，需要细节时通过归档标识回读](/how-agentic/assets/chapter03/zh/03-03_%E8%BE%93%E5%85%A5%E6%9B%B4%E6%96%B0%E4%B8%8E%E5%BD%92%E6%A1%A3%E5%9B%9E%E8%AF%BB-da94cee6.svg)
+![完整历史与原文归档保存在外部，当前约束与选中交互进入输入，需要细节时通过归档标识回读](../../assets/chapter03/zh/03-03_%E8%BE%93%E5%85%A5%E6%9B%B4%E6%96%B0%E4%B8%8E%E5%BD%92%E6%A1%A3%E5%9B%9E%E8%AF%BB-da94cee6.svg)
 
 <em>图 3-3 输入更新与归档回读。用户确认更新当前约束，完整交互另行选择，旧正文以预览和归档标识进入输入，需要细节时通过工具取回原文。</em>
 
@@ -290,13 +290,13 @@ def read(key):
 
 显然，完整原文比短预览占用更多预算，若预算确实不足，组装器依然会拒绝提交。因此，检验恢复流程是否通畅时，应当依次确认三件事：能否按标识顺利取回原文、取回的原文能否放进下一次请求，以及模型最终是否正确利用了这些信息。
 
-> <strong>[实验 3-2：多轮行程中的压缩与恢复。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter03/3-2_context_recovery/README.md)</strong>
+> <strong>[实验 3-2：多轮行程中的压缩与恢复。](../../../code/chapter03/3-2_context_recovery/README.md)</strong>
 >
 > 让助手实际查询并保存一条步行路线，再连续加入“三公里上限”和“16:00 前返回”的要求。以这段真实交互为共同起点，在两种输入预算下完成相同的后续修改。
 >
 > 先比较最终行程是否保留最新要求与路线依据，再查看各次提交的输入：哪些旧结果变成预览，哪些要求仍然保留，助手是否通过当前文件或归档取得了所需材料。输入变短但依据丢失，不能算作有效改进。
 >
-> 运行、预算调整与结果查看见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter03/3-2_context_recovery/README.md)。
+> 运行、预算调整与结果查看见配套[实验指南](../../../code/chapter03/3-2_context_recovery/README.md)。
 
 ### 3.4.3 接回循环与连续修改
 
@@ -317,7 +317,7 @@ agent_loop(messages, model, registry.execute)
 
 由于每次重新组装都以完整历史为起点，此前被临时移出的旧内容在需要时仍可被重新选入。与此同时，工具执行、MCP 与 Skill 的接入方式均无需改动，整套上下文管理自然地落在调用模型之前这一环节。
 
-除了在实验 3-2 中对照观察，也可以直接启动主程序，先生成并保存一份杭州两日游行程，再体验连续修改约束。按[主程序运行指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter03/travel_assistant/README.md)配置好模型与地图服务后，在 `travel_assistant` 目录运行：
+除了在实验 3-2 中对照观察，也可以直接启动主程序，先生成并保存一份杭州两日游行程，再体验连续修改约束。按[主程序运行指南](../../../code/chapter03/travel_assistant/README.md)配置好模型与地图服务后，在 `travel_assistant` 目录运行：
 
 ```bash
 python run.py --maps
@@ -371,7 +371,7 @@ python run.py --maps
 
 图 3-4 用不同颜色的列区分了缓存中的已有计算与新增计算：绿色列继续复用，黄色列仅对应刚送入的新位置。
 
-![KV 缓存追加一列](/how-agentic/assets/chapter03/zh/03-04_KV%E5%A4%8D%E7%94%A8%E4%B8%8E%E9%80%90%E6%AD%A5%E8%A7%A3%E7%A0%81-c6c04f6f.svg)
+![KV 缓存追加一列](../../assets/chapter03/zh/03-04_KV%E5%A4%8D%E7%94%A8%E4%B8%8E%E9%80%90%E6%AD%A5%E8%A7%A3%E7%A0%81-c6c04f6f.svg)
 
 <em>图 3-4 预填充与逐步解码。预填充预测 y1，下一步将 y1 作为输入。绿色 K、V 继续复用，黄色 K、V 对应新增位置，新的 Q 参与注意力计算并用于预测 y2。图中简化了层内运算，实际各层分别维护缓存。</em>
 
@@ -400,11 +400,11 @@ python run.py --maps
 
 不过，KV 路径在首次预填充阶段仍然需要完整处理整段输入并建立缓存，因此总时长依然会随前缀增长而上升。评估一次生成的整体收益，必须同时衡量解码加速与预填充初始开销。此外，具体提速幅度还会因模型结构、硬件条件和序列长度而异，切换运行环境后应重新实测。
 
-> <strong>[实验 3-3：KV 复用是否保持计算结果。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter03/3-3_kv_reuse/README.md)</strong>
+> <strong>[实验 3-3：KV 复用是否保持计算结果。](../../../code/chapter03/3-3_kv_reuse/README.md)</strong>
 >
 > 固定后续 token，对照完整重算与 KV 复用的词表得分、缓存字节数和计算耗时。
 >
-> 环境准备、运行步骤与结果查看见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter03/3-3_kv_reuse/README.md)。
+> 环境准备、运行步骤与结果查看见配套[实验指南](../../../code/chapter03/3-3_kv_reuse/README.md)。
 
 KV 缓存省去了重复计算，代价则是需要消耗可观的内存来存放这些中间结果。对于按层保留全部历史 K、V 的常见实现，可以用下式估算其纯数值占用的字节数：
 
@@ -443,7 +443,7 @@ KV 缓存省去了重复计算，代价则是需要消耗可观的内存来存�
 布局二：稳定旅行材料 → 变化代号
 ```
 
-![变化字段前置会更早中断共同前缀，稳定旅行资料放在前面可保留更长的相同输入开头](/how-agentic/assets/chapter03/zh/03-05_%E5%85%B1%E5%90%8C%E5%89%8D%E7%BC%80%E4%B8%8E%E5%8F%98%E5%8C%96%E4%BD%8D%E7%BD%AE-0e59cec1.svg)
+![变化字段前置会更早中断共同前缀，稳定旅行资料放在前面可保留更长的相同输入开头](../../assets/chapter03/zh/03-05_%E5%85%B1%E5%90%8C%E5%89%8D%E7%BC%80%E4%B8%8E%E5%8F%98%E5%8C%96%E4%BD%8D%E7%BD%AE-0e59cec1.svg)
 
 <em>图 3-5 变化位置与共同前缀。两组保持资料、角色与要求一致，只调整代号的位置。图中仅展示所比较的输入片段，虚线标出变化字段所在的边界。绿色部分具有前缀复用条件，实际命中仍由服务确认。</em>
 
@@ -472,11 +472,11 @@ KV 缓存省去了重复计算，代价则是需要消耗可观的内存来存�
 
 读取用量字段时，还需区分“命中量为 0”与“服务未返回命中字段”两种情况：前者表明本次确实未命中，后者则意味着缺少可判断的数据。部分模型服务还会分别计量缓存写入与缓存读取，核算成本时应按对应字段分别计算。<sup>[11,12]</sup>
 
-> <strong>[实验 3-4：共同前缀与实际缓存命中。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter03/3-4_prefix_cache/README.md)</strong>
+> <strong>[实验 3-4：共同前缀与实际缓存命中。](../../../code/chapter03/3-4_prefix_cache/README.md)</strong>
 >
 > 保持内容与问题一致，改变稳定前缀和动态内容的排列，分别记录命中用量与耗时。
 >
-> 环境准备、运行步骤与结果查看见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter03/3-4_prefix_cache/README.md)。
+> 环境准备、运行步骤与结果查看见配套[实验指南](../../../code/chapter03/3-4_prefix_cache/README.md)。
 
 将这一原则落回旅行助手时，可以把稳定的系统指导与未变化的工具定义固定排在前面，把动态更新的任务状态和最新问题放在后面，同时避免在稳定前缀中插入无意义的时间戳、随机字段或无故打乱工具顺序。当然，业务正确性永远高于缓存命中：当用户把步行上限改为 5 公里时，必须第一时间向模型传递新值，即便这次更新会导致部分缓存暂时失效。
 

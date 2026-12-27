@@ -26,7 +26,7 @@
 
 在代码架构上，本章继续沿用第 2 章的工具登记表与第 3 章的 `ContextBuilder`。资料查询与原文回读作为工具登记进系统，返回结果沿着既有的 `tool` 消息进入行动循环。少量已经确认的个人要求则在调用模型前主动读取，并与当前任务状态合并。图 4-1 展示了这两条信息路径如何接入已有程序。
 
-![资料与记忆接入已有上下文组装](/how-agentic/assets/chapter04/zh/01_%E4%BF%A1%E6%81%AF%E8%B7%AF%E5%BE%84-4a509e81.svg)
+![资料与记忆接入已有上下文组装](../../assets/chapter04/zh/01_%E4%BF%A1%E6%81%AF%E8%B7%AF%E5%BE%84-4a509e81.svg)
 
 <em>图 4-1 外部资料与交互记忆进入本次输入。两个组件分别取得依据与要求，共用已有的上下文组装和行动循环。</em>
 
@@ -36,7 +36,7 @@
 
 在动手搭建代码之前，我们先通过一张全景图建立整体坐标。本节将概览围绕 RAG 发展出的几种常见设计模式，阅读时只需先了解各自的关注重点，不必立刻记住全部细节，后面两节会从最基础的路径一步步搭起来。这些模式的共同目标都是让回答有外部资料可依，但在资料如何组织、如何查找以及何时继续补充检索方面各有侧重。图 4-2 用同一个地铁换乘问题，直观对照了四种典型模式。
 
-![基础、增强、图结构与智能体驱动的 RAG](/how-agentic/assets/chapter04/zh/01_RAG%E8%AE%BE%E8%AE%A1%E6%80%BB%E8%A7%88-2e393038.png)
+![基础、增强、图结构与智能体驱动的 RAG](../../assets/chapter04/zh/01_RAG%E8%AE%BE%E8%AE%A1%E6%80%BB%E8%A7%88-2e393038.png)
 
 <em>图 4-2 RAG 的四种常见设计。各格突出不同的设计重点，具体方法可以组合使用，并非依次替代的四个阶段。</em>
 
@@ -106,7 +106,7 @@ def chunks(documents):
 
 针对这一问题，一种实用策略是<strong>先用片段定位，再围绕位置回读</strong>。图 4-3 展示了这两个步骤的衔接：初次检索命中“杭州东站”帮系统锁定了大致位置，再向前后扩展读取周边关于站名与线路的完整段落，就能准确回答不同线路是否停靠同一处。
 
-![命中片段与附近原文的对照](/how-agentic/assets/chapter04/zh/02_%E5%88%87%E5%88%86%E5%9B%9E%E8%AF%BB-5d8a422f.png)
+![命中片段与附近原文的对照](../../assets/chapter04/zh/02_%E5%88%87%E5%88%86%E5%9B%9E%E8%AF%BB-5d8a422f.png)
 
 <em>图 4-3 切分与回读。命中位置帮助定位，附近原文补充站名与线路之间的关系。图中文字为指南内容摘要，框体不表示实测 token 长度。</em>
 
@@ -222,7 +222,7 @@ def fuse(rankings, k=60):
 
 图 4-4 清晰区分了这两步的职责：融合负责把不同线索找到的候选汇总到一起，重排负责对选出的候选精排先后。需要牢记，如果回答所必需的原文一开始就没进入任何一路候选，重排也无法从其他片段中将其补出来。
 
-![两路候选融合后交给重排](/how-agentic/assets/chapter04/zh/03_%E8%9E%8D%E5%90%88%E9%87%8D%E6%8E%92-43aef4e8.svg)
+![两路候选融合后交给重排](../../assets/chapter04/zh/03_%E8%9E%8D%E5%90%88%E9%87%8D%E6%8E%92-43aef4e8.svg)
 
 <em>图 4-4 候选融合与重排。前者合并检索结果，后者联合读取查询与候选，最终仍需回读、核对来源与条件。</em>
 
@@ -236,11 +236,11 @@ reordered = [selected[item["corpus_id"]] for item in ranking]
 
 其中 `rank` 方法负责成对打分并返回新顺序，结果中的 `corpus_id` 对应传入列表中的原始索引。接入旅行助手后，使用 `--retrieval hybrid` 会启用词项与向量两路检索及 RRF 融合，使用 `--retrieval rerank` 则会在融合之后再经过重排。无论切换哪一种检索模式，暴露给模型的工具定义和行动循环本身都保持不变。
 
-> <strong>[实验 4-1：不同说法能否找到同一份资料。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter04/4-1_semantic_retrieval/README.md)</strong>
+> <strong>[实验 4-1：不同说法能否找到同一份资料。](../../../code/chapter04/4-1_semantic_retrieval/README.md)</strong>
 >
 > 用资料里的名称和日常说法分别提问，比较关键词与向量检索找到的原文。再加入重排，检查有关片段是否进入前列。页面同时保留命中位置及附近原文，直接核对这些内容能否回答问题。
 >
-> 模型准备与运行方法见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter04/4-1_semantic_retrieval/README.md)。
+> 模型准备与运行方法见配套[实验指南](../../../code/chapter04/4-1_semantic_retrieval/README.md)。
 
 对比不同检索配置时，应当固定切分窗口与候选数量，避免同时改动多个变量。每路检索保留多少条决定了哪些材料有机会进入融合，最终返回多少条则直接影响后续回读与上下文预算。此外，本例在编码前会检查文本长度，超出编码器上限时主动报错，避免片段末尾的关键条件被静默截断。同时也要客观认识到，融合与重排带来了额外的计算开销，并不能保证对每一道问题都一定优于简单方法。
 
@@ -277,11 +277,11 @@ python run.py --knowledge --once
 
 运行结束后，先检查回答是否准确区分了“火车东站站”与“火车东站（东广场）站”各自对应的地铁线路，再顺着回答给出的出处回到原文核对，确认每一条结论都有实实在在的文本支撑。
 
-> <strong>[实验 4-2：让回答有据可查。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter04/4-2_grounded_answers/README.md)</strong>
+> <strong>[实验 4-2：让回答有据可查。](../../../code/chapter04/4-2_grounded_answers/README.md)</strong>
 >
 > 让助手回答杭州东站的出口与线路问题，逐项核对回答及实际读到的原文。再询问明天开放的安检口与准确排队时长，观察它是否说明资料的边界。使用同一工具接口换成重排检索，继续比较取得的依据与回答。
 >
-> 运行步骤与回答对照见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter04/4-2_grounded_answers/README.md)。
+> 运行步骤与回答对照见配套[实验指南](../../../code/chapter04/4-2_grounded_answers/README.md)。
 
 ## 4.4 持久记忆的构建
 
@@ -293,7 +293,7 @@ python run.py --knowledge --once
 
 同一条个人要求，在工程中也可以用不同的数据结构保存。图 4-5 以“这次去杭州，我喜欢茶文化，每天最多走三公里”为例，对比了会话、条目、图结构和档案四种常见形态。
 
-![同一条旅行要求在四种记忆形态中的保存与使用](/how-agentic/assets/chapter04/zh/02_%E8%AE%B0%E5%BF%86%E5%BD%A2%E6%80%81%E6%80%BB%E8%A7%88-c8ae8c71.png)
+![同一条旅行要求在四种记忆形态中的保存与使用](../../assets/chapter04/zh/02_%E8%AE%B0%E5%BF%86%E5%BD%A2%E6%80%81%E6%80%BB%E8%A7%88-c8ae8c71.png)
 
 <em>图 4-5 记忆的四种常见形态。左上展示新会话未恢复旧记录的情况，其余三格展示保存并取回要求后的回答示意。会话描述使用范围，条目、图结构与档案描述组织方式，可以组合使用。</em>
 
@@ -360,7 +360,7 @@ def confirm(candidate, scope, expected_revision):
 
 写入完成后，字段值、原始出处、修订号与生效时间会一并留存，后续查询时则只挑出当前适用的记录。图 4-6 串起了记忆从保存、重启恢复到修订撤回的完整生命周期。
 
-![一条确认信息的保存读取与修订](/how-agentic/assets/chapter04/zh/04_%E8%AE%B0%E5%BF%86%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F-0ed0713e.svg)
+![一条确认信息的保存读取与修订](../../assets/chapter04/zh/04_%E8%AE%B0%E5%BF%86%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F-0ed0713e.svg)
 
 <em>图 4-6 记忆的保存与修订。程序重启后读取同一份存储，修订改变当前值，撤回使该要求退出后续使用，历史确认仍保留。</em>
 
@@ -406,11 +406,11 @@ confirm(candidate(field="walk_km_per_day", value=None), scope, revision)
 
 由此可见，修订历史与当前状态各自承担不同职责：历史记录回答“过去曾经确认过什么”，当前状态回答“眼下应当遵循什么”。撤回操作不会删除此前已经生成过的历史回复，模型在后续轮次中是否真正忽略了旧约束，仍需通过检查下一次实际输入与回答来验证。
 
-> <strong>[实验 4-3：记忆怎样影响下一次建议。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter04/4-3_conversation_memory/README.md)</strong>
+> <strong>[实验 4-3：记忆怎样影响下一次建议。](../../../code/chapter04/4-3_conversation_memory/README.md)</strong>
 >
 > 先确认自己喜欢茶文化，在新会话中请助手推荐地点。再把兴趣改为历史建筑，清空对话，重复相同的推荐问题。对照两次建议的理由与出处，检查未修改的步行要求是否保留。最后修改并撤回步行上限，确认它不再影响后续回答。
 >
-> 对话步骤、确认方式与前后对照见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter04/4-3_conversation_memory/README.md)。
+> 对话步骤、确认方式与前后对照见配套[实验指南](../../../code/chapter04/4-3_conversation_memory/README.md)。
 
 ### 4.4.5 有效时间与历史补录
 
@@ -420,7 +420,7 @@ confirm(candidate(field="walk_km_per_day", value=None), scope, revision)
 
 图 4-7 清晰地将写入先后与生效先后区分开来：保存动作发生在后，并不意味着它所表达的要求更新。
 
-![生效顺序与写入顺序不同](/how-agentic/assets/chapter04/zh/05_%E6%97%B6%E9%97%B4%E8%A1%A5%E5%BD%95-d90078d2.svg)
+![生效顺序与写入顺序不同](../../assets/chapter04/zh/05_%E6%97%B6%E9%97%B4%E8%A1%A5%E5%BD%95-d90078d2.svg)
 
 <em>图 4-7 有效时间与历史补录。第三天补录第一天的八公里确认，不覆盖第二天生效的五公里。示意中的日期用于比较顺序。</em>
 
@@ -438,7 +438,7 @@ confirm(candidate(field="walk_km_per_day", value=None), scope, revision)
 
 当然，两次推荐未必非要选出截然不同的地点。同一个景区往往兼具自然风光与人文底蕴，因此评判重点应放在<strong>选择理由与支持依据</strong>上：为什么要推荐这个地方，哪一段原文支撑了这条理由，以及其余未改动的个人约束是否仍然得到遵守。图 4-8 展示了资料依据与个人记忆共同汇入判断的过程。
 
-![资料依据与当前要求共同进入判断](/how-agentic/assets/chapter04/zh/4-8_06_%E8%81%94%E5%90%88%E8%BE%93%E5%85%A5-51ec2473.png)
+![资料依据与当前要求共同进入判断](../../assets/chapter04/zh/4-8_06_%E8%81%94%E5%90%88%E8%BE%93%E5%85%A5-51ec2473.png)
 
 <em>图 4-8 知识与记忆的协同。资料提供地点特点，记忆提供个人兴趣，重新读取后，助手根据当前要求选择并解释建议。</em>
 

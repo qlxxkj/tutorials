@@ -18,7 +18,7 @@
 
 本章聚焦其中的<strong>任务运行基础设施</strong>：为任务分配隔离的执行环境，持久保存中断恢复所需的进度，协调本地与远端有限资源，并围绕运行过程与交付质量建立验收闭环。图 10-1 标明了本章重点展开的范围及其与其他基础设施能力之间的配合关系。
 
-![Agent Infra 的相关能力与本章讲解范围](/how-agentic/assets/chapter10/zh/10-1_%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E8%8C%83%E5%9B%B4_v2-86d313ce.png)
+![Agent Infra 的相关能力与本章讲解范围](../../assets/chapter10/zh/10-1_%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD%E8%8C%83%E5%9B%B4_v2-86d313ce.png)
 
 <em>图 10-1 Agent Infra 的相关能力与本章范围。虚线内是本章展开的任务运行部分，连线表示与其他能力配合，不表示执行顺序。</em>
 
@@ -32,17 +32,17 @@
 
 我们先以“周末放映室”活动网页任务作为起点：要求页面清晰介绍活动内容、展示三个放映场次，并提供可用的本地报名表单。智能体读取材料后编写网页代码，并在浏览器中打开核验。
 
-按照[工作台指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter10/workbench/README.md)完成环境准备、启动服务并配置模型 API 后，即可提交该任务。切换到“Agent 电脑”视图，便能实时看到浏览器与终端的执行动态。该画面通过浏览器远程桌面客户端 noVNC 传输，智能体底层实际是通过文件读写与命令执行工具来完成各项操作。<sup>[2]</sup>
+按照[工作台指南](../../../code/chapter10/workbench/README.md)完成环境准备、启动服务并配置模型 API 后，即可提交该任务。切换到“Agent 电脑”视图，便能实时看到浏览器与终端的执行动态。该画面通过浏览器远程桌面客户端 noVNC 传输，智能体底层实际是通过文件读写与命令执行工具来完成各项操作。<sup>[2]</sup>
 
 图 10-2 展示了智能体读取任务材料时的运行现场：左侧浏览器等待加载即将生成的网页，右侧终端实时输出工具调用记录与模型等待状态。
 
-![Agent 电脑中的浏览器与终端](/how-agentic/assets/chapter10/zh/10-2_%E4%BB%BB%E5%8A%A1%E6%89%A7%E8%A1%8C_v2-f8374eaf.png)
+![Agent 电脑中的浏览器与终端](../../assets/chapter10/zh/10-2_%E4%BB%BB%E5%8A%A1%E6%89%A7%E8%A1%8C_v2-f8374eaf.png)
 
 <em>图 10-2 Agent 电脑中的任务执行过程，画面依据实际界面整理。</em>
 
 任务结束后，可直接在工作台内在线预览并下载打包成果。图 10-3 展示了“周末放映室”网页的预览界面。
 
-![Agent 工作台中的网页成果预览](/how-agentic/assets/chapter10/zh/10-1_%E5%B7%A5%E4%BD%9C%E5%8F%B0%E6%88%90%E6%9E%9C-c5d89d25.png)
+![Agent 工作台中的网页成果预览](../../assets/chapter10/zh/10-1_%E5%B7%A5%E4%BD%9C%E5%8F%B0%E6%88%90%E6%9E%9C-c5d89d25.png)
 
 <em>图 10-3 Agent 工作台中的网页成果预览，界面布局经整理。</em>
 
@@ -54,7 +54,7 @@
 
 任务启动后，延续前文的界定，<strong>Agent Harness</strong> 负责组织模型与工具之间的执行循环：将上下文与材料送给模型，解析并分发工具请求，再依据执行结果判断应当继续推进、暂停等待还是结束任务。Agent Infra 则为这一循环提供底层依赖的执行环境、持久存储与调度资源。图 10-4 呈现了执行循环与工作台四项运行支撑之间的配合关系。
 
-![Harness 与 Agent Infra 的职责和配合](/how-agentic/assets/chapter10/zh/10_%E5%B7%A5%E4%BD%9C%E5%8F%B0%E7%9A%84%E6%89%A7%E8%A1%8C%E5%BE%AA%E7%8E%AF%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%94%AF%E6%92%91-8ac5071c.png)
+![Harness 与 Agent Infra 的职责和配合](../../assets/chapter10/zh/10_%E5%B7%A5%E4%BD%9C%E5%8F%B0%E7%9A%84%E6%89%A7%E8%A1%8C%E5%BE%AA%E7%8E%AF%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%94%AF%E6%92%91-8ac5071c.png)
 
 <em>图 10-4 工作台的执行循环与运行支撑。上方组织模型与工具交互，下方围绕同一任务提供环境、进度保存、调度和交付检查。四项职责相互配合，不表示先后步骤，也不要求分别部署。</em>
 
@@ -94,13 +94,13 @@
 
 为了更严谨地检验文件隔离与交付准确性，下面的实验 10-1 将工作台用于处理放映室订单数据：工作日与周末两批订单文件同名（均为 `orders.csv`），但场次与金额截然不同。两项任务走过完全相同的提交、隔离执行与交付路径，通过逐项比对同名汇总表的内容差异，可以直观验证内容正确性与文件归属隔离。
 
-> <strong>[实验 10-1：让两份材料各自完成交付。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter10/10-1_execution_environment/README.md)</strong>
+> <strong>[实验 10-1：让两份材料各自完成交付。](../../../code/chapter10/10-1_execution_environment/README.md)</strong>
 >
 > 用工作台的运行环境和 Agent 循环处理两批订单，分别交付汇总表、计算脚本与说明。任务要求只统计已支付订单，使用十进制金额计算，独立检查根据各自的原始材料核对结果，并重新运行生成的脚本。
 >
 > 下载两份同名汇总表，比较它们为什么应该不同。再查看工作卷的挂载与跨任务读取检查，解释文件归属由哪一层保证。换入自己的订单后，可以沿用这套材料、空间与交付检查的组织方式。
 >
-> 环境准备、运行步骤与代码入口见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter10/10-1_execution_environment/README.md)。
+> 环境准备、运行步骤与代码入口见配套[实验指南](../../../code/chapter10/10-1_execution_environment/README.md)。
 
 验收时切记将“业务结果正确”与“隔离边界有效”分开核查。两份汇总金额完全算对，并不能证明任务甲无法越权读取任务乙的目录。反过来，当脚本报错“找不到文件”时，也应结合挂载路径与目录权限逐层定位原因。
 
@@ -221,7 +221,7 @@ finally:
 
 图 10-5 对比了同一次网页写入在不同时点中断后的恢复路径。中断 A 发生在结果落盘之前，磁盘文件可能已变动但状态库查无确认，必须审慎核对。中断 B 发生在结果落盘之后，只需将结果补回对话即可安全续跑。系统应当永远以持久化的客观记录作为恢复准绳，而不是凭界面上最后闪过的提示文字作猜测。
 
-![工具结果保存前后的中断与恢复](/how-agentic/assets/chapter10/zh/10-5_%E4%B8%AD%E6%96%AD%E4%BD%8D%E7%BD%AE%E4%B8%8E%E6%81%A2%E5%A4%8D-a24cb05f.png)
+![工具结果保存前后的中断与恢复](../../assets/chapter10/zh/10-5_%E4%B8%AD%E6%96%AD%E4%BD%8D%E7%BD%AE%E4%B8%8E%E6%81%A2%E5%A4%8D-a24cb05f.png)
 
 <em>图 10-5 中断位置与恢复依据。上方是一次工具操作的执行顺序，下方分别表示两处中断后的判断，两条分支不表示连续发生两次中断。</em>
 
@@ -246,13 +246,13 @@ def recover_step(operation):
 
 只有针对具体工具落实了幂等接口或可靠结果反查约定后，才适合把 `wait_for_review()` 升级为受控自动重试。下面的实验 10-2 继续沿用易于精确核对金额的收入汇总任务，让你在结果落盘前后分别人为制造进程中断，亲手对比两种恢复路径的差异。
 
-> <strong>[实验 10-2：让生成中的成果从中断处继续。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter10/10-2_durable_execution/README.md)</strong>
+> <strong>[实验 10-2：让生成中的成果从中断处继续。](../../../code/chapter10/10-2_durable_execution/README.md)</strong>
 >
 > 让 Agent 根据订单编写汇总脚本。在第一项产生交付文件的工具操作完成后，结束本次实验的执行进程，再打开同一份任务状态和工作空间。先在结果已保存的位置中断，观察已有返回值怎样补回对话，并继续完成报告。
 >
 > 随后将中断移到结果保存之前。比较中断时的成果、恢复状态与调用计数，判断系统凭什么继续，何时必须先核对。两种运行都使用实际模型与工作台组件，中断位置由实验控制。
 >
-> 运行步骤、中断位置与恢复代码见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter10/10-2_durable_execution/README.md)。
+> 运行步骤、中断位置与恢复代码见配套[实验指南](../../../code/chapter10/10-2_durable_execution/README.md)。
 
 ## 10.4 任务调度与资源使用
 
@@ -287,13 +287,13 @@ def schedule():
 
 下面的实验 10-3 同时提交收入汇总与程序修复三项真实任务，让你对比单个与两个执行位置下的排队、模型等待与整体交付表现。
 
-> <strong>[实验 10-3：让多项实际任务共享执行位置。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter10/10-3_task_scheduling/README.md)</strong>
+> <strong>[实验 10-3：让多项实际任务共享执行位置。](../../../code/chapter10/10-3_task_scheduling/README.md)</strong>
 >
 > 连续提交工作日收入汇总、预约程序修复和周末收入汇总。使用一个与两个执行位置运行同一批任务，保持材料、提交顺序、模型、请求上限与验收要求一致。
 >
 > 先核对三项成果，再比较排队、模型请求、工具操作和提交至交付的时间。若增加位置后没有更快完成，沿时间线寻找等待原因。若完成更快，也要确认功能检查与调用消耗是否发生变化。
 >
-> 运行步骤、时间分析与调度代码见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter10/10-3_task_scheduling/README.md)。
+> 运行步骤、时间分析与调度代码见配套[实验指南](../../../code/chapter10/10-3_task_scheduling/README.md)。
 
 这三项实验任务走过的是工作台完整的调度与交付链路，实验结束后可以直接在工作台界面打开查看详情。注意两组对照运行应先后错开执行，避免两组任务互相争抢本机资源与 API 配额。此外，小批量三任务的对照适合用来看清瓶颈成因，尚不足以据此推导大规模生产环境的长期吞吐上限。
 
@@ -301,7 +301,7 @@ def schedule():
 
 即便任务已经拿到执行位置并启动了容器，依然可能在调用远端模型接口时陷入等待。图 10-6 模拟了一种常见瓶颈：本机开放了两个执行位置，而远端模型服务只允许单并发请求。于是任务甲与任务乙可以并行准备容器环境，随后乙必须等待甲的模型请求返回。任务丙则留在本地队列，直到甲完成交付并归还执行位置才能启动。
 
-![任务执行位置与模型请求名额形成的两类等待](/how-agentic/assets/chapter10/zh/10-6_%E4%BB%BB%E5%8A%A1%E4%B8%8E%E6%A8%A1%E5%9E%8B%E7%AD%89%E5%BE%85-7be7075c.png)
+![任务执行位置与模型请求名额形成的两类等待](../../assets/chapter10/zh/10-6_%E4%BB%BB%E5%8A%A1%E4%B8%8E%E6%A8%A1%E5%9E%8B%E7%AD%89%E5%BE%85-7be7075c.png)
 
 <em>图 10-6 执行位置与模型请求的等待。条带按共同时间方向排列，宽度为机制示意，不是实测耗时，每项任务仅展示一轮模型与工具操作，交付段包含执行者退出和位置释放。</em>
 
@@ -484,13 +484,13 @@ on_time_rate = on_time / len(submitted_tasks) if submitted_tasks else None
 
 为网页制作任务配置较低的请求上限，便能清晰观察停止拦截与草稿留存的衔接过程。排查时应先辨明真实的停止类型：请求额度耗尽、到达截止时间、外部接口持续故障以及正常验收完成，分别对应着截然不同的处置含义。
 
-> <strong>[实验 10-4：检查预算停止与草稿保留。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter10/10-4_runtime_budget/README.md)</strong>
+> <strong>[实验 10-4：检查预算停止与草稿保留。](../../../code/chapter10/10-4_runtime_budget/README.md)</strong>
 >
 > 用工作台的任务预算运行一次活动网页制作。Agent 先保存草稿，再补充交互与检查。观察额度限制何时阻止新增请求，以及已经生成的文件能否保留和下载。
 >
 > 重新打开任务状态，核对次数与截止时间，再尝试继续。若额度已经耗尽，恢复不能重新获得预算。若任务已经完成，则按实际交付检查理解结果，不预设一定产生半成品。
 >
-> 运行步骤、预算实现与改造入口见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter10/10-4_runtime_budget/README.md)。
+> 运行步骤、预算实现与改造入口见配套[实验指南](../../../code/chapter10/10-4_runtime_budget/README.md)。
 
 ### 10.6.3 组织接手任务所需的信息
 

@@ -1,8 +1,8 @@
 <div align="right">
-  <a href="./README_EN.md">English</a> | 中文
+  <a href="https://datawhalechina.github.io/hello-agents/">English</a> | 中文
 </div>
 <div align='center'>
-  <img src="../images/hello-agents.png" alt="alt text" width="100%">
+  <img src="https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/images/hello-agents.png" alt="alt text" width="100%">
   <h1>Hello-Agents</h1>
   <h3>🤖 《从零开始构建智能体》</h3>
   <div align="center">
@@ -48,28 +48,28 @@
 
 | 章节                                                                                   | 关键内容                                      | 状态 |
 | -------------------------------------------------------------------------------------- | --------------------------------------------- | ---- |
-| [前言](https://hello-agents.datawhale.cc/#/./前言.md)                                                                      | 项目的缘起、背景及读者建议                    | ✅    |
+| [前言](./preface.md)                                                                      | 项目的缘起、背景及读者建议                    | ✅    |
 | <strong>第一部分：智能体与语言模型基础</strong>                                        |                                               |      |
-| [第一章 初识智能体](https://hello-agents.datawhale.cc/#/./chapter1/第一章%20初识智能体.md)                                 | 智能体定义、类型、范式与应用                  | ✅    |
-| [第二章 智能体发展史](https://hello-agents.datawhale.cc/#/./chapter2/第二章%20智能体发展史.md)                             | 从符号主义到 LLM 驱动的智能体演进             | ✅    |
-| [第三章 大语言模型基础](https://hello-agents.datawhale.cc/#/./chapter3/第三章%20大语言模型基础.md)                         | Transformer、提示、主流 LLM 及其局限          | ✅    |
+| [第一章 初识智能体](./chapter1/第一章%20初识智能体.md)                                 | 智能体定义、类型、范式与应用                  | ✅    |
+| [第二章 智能体发展史](./chapter2/第二章%20智能体发展史.md)                             | 从符号主义到 LLM 驱动的智能体演进             | ✅    |
+| [第三章 大语言模型基础](./chapter3/第三章%20大语言模型基础.md)                         | Transformer、提示、主流 LLM 及其局限          | ✅    |
 | <strong>第二部分：构建你的大语言模型智能体</strong>                                    |                                               |      |
-| [第四章 智能体经典范式构建](https://hello-agents.datawhale.cc/#/./chapter4/第四章%20智能体经典范式构建.md)                 | 手把手实现 ReAct、Plan-and-Solve、Reflection  | ✅    |
-| [第五章 基于低代码平台的智能体搭建](https://hello-agents.datawhale.cc/#/./chapter5/第五章%20基于低代码平台的智能体搭建.md) | 了解 Coze、Dify、n8n 等低代码智能体平台使用   | ✅    |
-| [第六章 框架开发实践](https://hello-agents.datawhale.cc/#/./chapter6/第六章%20框架开发实践.md)                             | AutoGen、AgentScope、LangGraph 等主流框架应用 | ✅    |
-| [第七章 构建你的Agent框架](https://hello-agents.datawhale.cc/#/./chapter7/第七章%20构建你的Agent框架.md)                   | 从 0 开始构建智能体框架                       | ✅    |
+| [第四章 智能体经典范式构建](./chapter4/第四章%20智能体经典范式构建.md)                 | 手把手实现 ReAct、Plan-and-Solve、Reflection  | ✅    |
+| [第五章 基于低代码平台的智能体搭建](./chapter5/第五章%20基于低代码平台的智能体搭建.md) | 了解 Coze、Dify、n8n 等低代码智能体平台使用   | ✅    |
+| [第六章 框架开发实践](./chapter6/第六章%20框架开发实践.md)                             | AutoGen、AgentScope、LangGraph 等主流框架应用 | ✅    |
+| [第七章 构建你的Agent框架](./chapter7/第七章%20构建你的Agent框架.md)                   | 从 0 开始构建智能体框架                       | ✅    |
 | <strong>第三部分：高级知识扩展</strong>                                                |                                               |      |
-| [第八章 记忆与检索](https://hello-agents.datawhale.cc/#/./chapter8/第八章%20记忆与检索.md)                                 | 记忆系统，RAG，存储                           | ✅    |
-| [第九章 上下文工程](https://hello-agents.datawhale.cc/#/./chapter9/第九章%20上下文工程.md)                                 | 持续交互的"情境理解"                          | ✅    |
-| [第十章 智能体通信协议](https://hello-agents.datawhale.cc/#/./chapter10/第十章%20智能体通信协议.md)                        | MCP、A2A、ANP 等协议解析                      | ✅    |
-| [第十一章 Agentic-RL](https://hello-agents.datawhale.cc/#/./chapter11/第十一章%20Agentic-RL.md)                            | 从 SFT 到 GRPO 的 LLM 训练实战                | ✅    |
-| [第十二章 智能体性能评估](https://hello-agents.datawhale.cc/#/./chapter12/第十二章%20智能体性能评估.md)                    | 核心指标、基准测试与评估框架                  | ✅    |
+| [第八章 记忆与检索](./chapter8/第八章%20记忆与检索.md)                                 | 记忆系统，RAG，存储                           | ✅    |
+| [第九章 上下文工程](./chapter9/第九章%20上下文工程.md)                                 | 持续交互的"情境理解"                          | ✅    |
+| [第十章 智能体通信协议](./chapter10/第十章%20智能体通信协议.md)                        | MCP、A2A、ANP 等协议解析                      | ✅    |
+| [第十一章 Agentic-RL](./chapter11/第十一章%20Agentic-RL.md)                            | 从 SFT 到 GRPO 的 LLM 训练实战                | ✅    |
+| [第十二章 智能体性能评估](./chapter12/第十二章%20智能体性能评估.md)                    | 核心指标、基准测试与评估框架                  | ✅    |
 | <strong>第四部分：综合案例进阶</strong>                                                |                                               |      |
-| [第十三章 智能旅行助手](https://hello-agents.datawhale.cc/#/./chapter13/第十三章%20智能旅行助手.md)                        | MCP 与多智能体协作的真实世界应用              | ✅    |
-| [第十四章 自动化深度研究智能体](https://hello-agents.datawhale.cc/#/./chapter14/第十四章%20自动化深度研究智能体.md)        | DeepResearch Agent 复现与解析                 | ✅    |
-| [第十五章 构建赛博小镇](https://hello-agents.datawhale.cc/#/./chapter15/第十五章%20构建赛博小镇.md)                        | Agent 与游戏的结合，模拟社会动态              | ✅    |
+| [第十三章 智能旅行助手](./chapter13/第十三章%20智能旅行助手.md)                        | MCP 与多智能体协作的真实世界应用              | ✅    |
+| [第十四章 自动化深度研究智能体](./chapter14/第十四章%20自动化深度研究智能体.md)        | DeepResearch Agent 复现与解析                 | ✅    |
+| [第十五章 构建赛博小镇](./chapter15/第十五章%20构建赛博小镇.md)                        | Agent 与游戏的结合，模拟社会动态              | ✅    |
 | <strong>第五部分：毕业设计及未来展望</strong>                                          |                                               |      |
-| [第十六章 毕业设计](https://hello-agents.datawhale.cc/#/./chapter16/第十六章%20毕业设计.md)                                | 构建属于你的完整多智能体应用                  | ✅    |
+| [第十六章 毕业设计](./chapter16/第十六章%20毕业设计.md)                                | 构建属于你的完整多智能体应用                  | ✅    |
 
 ### 社区贡献精选 (Community Blog)
 
@@ -78,21 +78,21 @@
 | 社区精选                                                                                                                                      | 内容总结                  |
 | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | [00-共创毕业设计](https://github.com/datawhalechina/hello-agents/blob/main/Co-creation-projects)                                             | 社区共创毕业设计项目      |
-| [01-Agent面试题总结](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md)                          | Agent 岗位相关面试问题    |
-| [01-Agent面试题答案](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-参考答案.md)                              | 相关面试问题答案          |
-| [02-上下文工程内容补充](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra02-上下文工程补充知识.md)                 | 上下文工程内容扩展        |
-| [03-Dify智能体创建保姆级教程](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra03-Dify智能体创建保姆级操作流程.md) | Dify智能体创建保姆级教程  |
-| [04-Hello-agents课程常见问题](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra04-DatawhaleFAQ.md)                 | Datawhale课程常见问题     |
-| [05-Agent Skills与MCP对比解读](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra05-AgentSkills解读.md)             | Agent Skills与MCP技术对比 |
-| [06-GUI Agent科普与实战](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra06-GUIAgent科普与实战.md)                | GUI Agent科普与多场景实战 |
-| [07-环境配置](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra07-环境配置.md)                | 环境配置 |
-| [08-如何写出好的Skill](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md) | Skill 写作最佳实践 |
-| [09-Agent应用开发实践踩坑与经验分享](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra09-Agent应用开发实践踩坑与经验分享.md) | Code Agent 应用开发踩坑与经验总结 |
-| [10-Agent Self-Evolution智能体自进化](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra10-Agent自进化.md) | Agent 自进化四类闭环与代表项目 |
-| [11-WebAgent科普与实战](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra11-WebAgent科普与实战.md) | Web Agent 原理、反爬实战与 HelloAgents 集成 |
-| [12-旅行助手后训练实战](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra12-旅行助手后训练实战.md) | 把旅行助手 Demo 打磨成能用的 Planner |
-| [13-Hello-Agents视频课录制共创](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra13-Hello-Agents视频课录制共创.md) | 视频课程共创录制资源 |
-| [14-Agent RL环境入门与合成实战](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra14-Agent-RL环境入门与合成实战.md) | Agent RL 环境概念、Harbor 实战、用 Agent 合成任务与 reward hacking |
+| [01-Agent面试题总结](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md)                          | Agent 岗位相关面试问题    |
+| [01-Agent面试题答案](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-参考答案.md)                              | 相关面试问题答案          |
+| [02-上下文工程内容补充](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra02-上下文工程补充知识.md)                 | 上下文工程内容扩展        |
+| [03-Dify智能体创建保姆级教程](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra03-Dify智能体创建保姆级操作流程.md) | Dify智能体创建保姆级教程  |
+| [04-Hello-agents课程常见问题](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra04-DatawhaleFAQ.md)                 | Datawhale课程常见问题     |
+| [05-Agent Skills与MCP对比解读](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra05-AgentSkills解读.md)             | Agent Skills与MCP技术对比 |
+| [06-GUI Agent科普与实战](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra06-GUIAgent科普与实战.md)                | GUI Agent科普与多场景实战 |
+| [07-环境配置](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra07-环境配置.md)                | 环境配置 |
+| [08-如何写出好的Skill](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra08-如何写出好的Skill.md) | Skill 写作最佳实践 |
+| [09-Agent应用开发实践踩坑与经验分享](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra09-Agent应用开发实践踩坑与经验分享.md) | Code Agent 应用开发踩坑与经验总结 |
+| [10-Agent Self-Evolution智能体自进化](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra10-Agent自进化.md) | Agent 自进化四类闭环与代表项目 |
+| [11-WebAgent科普与实战](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra11-WebAgent科普与实战.md) | Web Agent 原理、反爬实战与 HelloAgents 集成 |
+| [12-旅行助手后训练实战](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra12-旅行助手后训练实战.md) | 把旅行助手 Demo 打磨成能用的 Planner |
+| [13-Hello-Agents视频课录制共创](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra13-Hello-Agents视频课录制共创.md) | 视频课程共创录制资源 |
+| [14-Agent RL环境入门与合成实战](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra14-Agent-RL环境入门与合成实战.md) | Agent RL 环境概念、Harbor 实战、用 Agent 合成任务与 reward hacking |
 
 ### PDF 版本下载
 
@@ -173,7 +173,7 @@
 - [楚客（秦川楚客）](https://www.xiaohongshu.com/user/profile/643f4844000000002a009e81)（第九章上下文工程讲解与实战）
 - 潘钲日（第十四章自动化深度研究智能体讲解与实战）
 
-视频链接和配套材料见 [Hello-Agents 视频课录制共创](https://hello-agents.datawhale.cc/#/https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra13-Hello-Agents视频课录制共创.md)。
+视频链接和配套材料见 [Hello-Agents 视频课录制共创](https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra13-Hello-Agents视频课录制共创.md)。
 
 ### 特别感谢
 - 感谢 [@Sm1les](https://github.com/Sm1les) 对本项目的帮助与支持
@@ -188,7 +188,7 @@
 ## Star History
 
 <div align='center'>
-    <img src="../images/0920-hello-agents-stats.png" alt="Datawhale" width="90%">
+    <img src="https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/images/0920-hello-agents-stats.png" alt="Datawhale" width="90%">
 </div>
 
 <div align="center">
@@ -198,14 +198,14 @@
 ## 读者交流群
 
 <div align='center'>
-    <img src="../images/读者群二维码.png" alt="读者群二维码" width="30%">
+    <img src="https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/读者群二维码.png" alt="读者群二维码" width="30%">
     <p>扫描二维码加入读者交流群，与更多学习者交流讨论</p>
 </div>
 
 ## 关于 Datawhale
 
 <div align='center'>
-    <img src="../images/datawhale.png" alt="Datawhale" width="30%">
+    <img src="https://raw.githubusercontent.com/datawhalechina/Hello-Agents/main/docs/images/datawhale.png" alt="Datawhale" width="30%">
     <p>扫描二维码关注 Datawhale 公众号，获取更多优质开源内容</p>
 </div>
 

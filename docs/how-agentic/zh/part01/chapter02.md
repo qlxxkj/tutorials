@@ -22,7 +22,7 @@ Harness 是围绕模型组织输入、连接工具并控制执行的运行系统
 
 图 2-1 展示了这些组件之间的协作关系。登记表面向模型提供工具说明，面向执行器提供函数入口，循环则负责在二者之间传递请求与结果。新增工具只需实现函数并完成登记，无需在循环中增添新的条件分支。
 
-![工具登记表分别提供模型所需的说明和执行器所需的函数入口](/how-agentic/assets/chapter02/zh/02-01_Harness%E4%B8%8E%E5%B7%A5%E5%85%B7%E7%99%BB%E8%AE%B0-76f582fa.svg)
+![工具登记表分别提供模型所需的说明和执行器所需的函数入口](../../assets/chapter02/zh/02-01_Harness%E4%B8%8E%E5%B7%A5%E5%85%B7%E7%99%BB%E8%AE%B0-76f582fa.svg)
 
 <em>图 2-1 Harness 中的循环与工具组件。登记表保存说明、参数规则和函数，模型取得的是工具定义，实际函数由执行器调用。</em>
 
@@ -69,7 +69,7 @@ parameters = {
 
 图 2-2 对比了文件未变与已经变化两种情况。写入请求携带读取时获得的版本，执行端将其与文件当前版本比对，仅在两者一致时才执行保存。
 
-![保存前比较读取版本与当前版本，一致时写入，不一致时拒绝并重新读取](/how-agentic/assets/chapter02/zh/02-02_%E7%89%88%E6%9C%AC%E6%A3%80%E6%9F%A5%E4%B8%8E%E5%86%99%E5%85%A5-74689a8d.svg)
+![保存前比较读取版本与当前版本，一致时写入，不一致时拒绝并重新读取](../../assets/chapter02/zh/02-02_%E7%89%88%E6%9C%AC%E6%A3%80%E6%9F%A5%E4%B8%8E%E5%86%99%E5%85%A5-74689a8d.svg)
 
 <em>图 2-2 版本检查与写入。预期版本与当前版本一致时才保存。本例以同一进程的锁保护比较与写入，不提供跨进程并发保证，冲突后需要重新读取再修改。</em>
 
@@ -138,7 +138,7 @@ reply = {
 
 图 2-3 展开了这次读取流程。参数不符合要求时，执行器直接返回错误，校验通过后才调用实际函数。无论走哪条路径，返回消息都通过同一个调用标识交回模型。
 
-![A.md 的读取请求经校验进入函数，成功或错误结果均与 call_read_1 关联](/how-agentic/assets/chapter02/zh/03_%E8%AF%BB%E5%8F%96%E8%AF%B7%E6%B1%82%E4%B8%8E%E5%8F%8D%E9%A6%88-a36d9619.svg)
+![A.md 的读取请求经校验进入函数，成功或错误结果均与 call_read_1 关联](../../assets/chapter02/zh/03_%E8%AF%BB%E5%8F%96%E8%AF%B7%E6%B1%82%E4%B8%8E%E5%8F%8D%E9%A6%88-a36d9619.svg)
 
 <em>图 2-3 读取请求与反馈。校验不通过时跳过文件读取，读取函数也可能返回路径或文件错误。无论走哪条路径，返回消息都使用原请求的调用标识。</em>
 
@@ -220,9 +220,9 @@ register_documents(registry)
 agent_loop(messages, model, registry.execute)  # model 调用时提供 registry.definitions()
 ```
 
-至此，模型可调用的工具共有四个：资料读取、网页搜索、行程读取和行程保存。接回循环只需改动两处入口：调用模型时，将原先固定的工具列表替换为 `registry.definitions()`，调用 `agent_loop` 时，将执行函数替换为 `registry.execute`。循环内部的实现保持不变。完整的模型调用与启动代码已组装在同一份[配套程序](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/travel_assistant/README.md)中。
+至此，模型可调用的工具共有四个：资料读取、网页搜索、行程读取和行程保存。接回循环只需改动两处入口：调用模型时，将原先固定的工具列表替换为 `registry.definitions()`，调用 `agent_loop` 时，将执行函数替换为 `registry.execute`。循环内部的实现保持不变。完整的模型调用与启动代码已组装在同一份[配套程序](../../../code/chapter02/travel_assistant/README.md)中。
 
-下面让助手完成杭州两日游规划：读取旅行偏好与行程约束，搜索所需资料，将方案保存为 `itinerary.md`，再回读核对。这是配套程序的默认任务，按[运行指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/travel_assistant/README.md)配置好服务后，在案例目录启动：
+下面让助手完成杭州两日游规划：读取旅行偏好与行程约束，搜索所需资料，将方案保存为 `itinerary.md`，再回读核对。这是配套程序的默认任务，按[运行指南](../../../code/chapter02/travel_assistant/README.md)配置好服务后，在案例目录启动：
 
 ```bash
 python run.py
@@ -238,13 +238,13 @@ python run.py
 
 参数检查回答的是“请求是否符合接口约定”，版本检查回答的是“修改依据是否依然有效”。即便两者全部通过，也仍需核查写入的内容是否满足用户要求。例如，重新读取最新行程后保存一份遗漏返程时间的安排，版本完全正确，但方案内容依然存在缺陷。
 
-> <strong>[实验 2-1：参数检查与版本冲突。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-1_validation_update/README.md)</strong>
+> <strong>[实验 2-1：参数检查与版本冲突。](../../../code/chapter02/2-1_validation_update/README.md)</strong>
 >
 > 使用助手的行程工具，依次提交格式错误的正文、依据旧版本的修改，以及重新读取后合并的新安排。参数格式正确，为什么修改仍可能被拒绝？
 >
 > 对照实际文件，检查错误请求是否产生写入，以及重新合并后是否保留了用户先前增加的返程要求。实验与助手调用同一个登记表和保存函数。
 >
-> 环境准备、运行步骤与结果查看见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-1_validation_update/README.md)。
+> 环境准备、运行步骤与结果查看见配套[实验指南](../../../code/chapter02/2-1_validation_update/README.md)。
 
 ### 2.3.4 根据错误选择下一步
 
@@ -256,7 +256,7 @@ python run.py
 
 相同的超时反馈，背后可能对应两种截然不同的实际状态。图 2-4 以“将计数增加 5”为例说明了这一点：请求未到达服务端时，计数仍为 0，修改完成后响应丢失时，计数已经变为 5。调用方仅凭超时无法区分这两种情况，必须先查询实际状态，才能决定是否重试。
 
-![增加计数的请求未到达与提交后响应丢失，都会让调用方超时，但实际计数分别为 0 和 5](/how-agentic/assets/chapter02/zh/02-04_%E6%9C%AA%E7%9F%A5%E7%BB%93%E6%9E%9C%E4%B8%8E%E6%81%A2%E5%A4%8D-9f4e7b52.svg)
+![增加计数的请求未到达与提交后响应丢失，都会让调用方超时，但实际计数分别为 0 和 5](../../assets/chapter02/zh/02-04_%E6%9C%AA%E7%9F%A5%E7%BB%93%E6%9E%9C%E4%B8%8E%E6%81%A2%E5%A4%8D-9f4e7b52.svg)
 
 <em>图 2-4 超时与实际执行结果。两组初始计数均为 0，请求均为增加 5。叉号表示请求或响应中断，虚线表示未完成的传递。调用方看到的超时不能证明修改未发生。</em>
 
@@ -268,13 +268,13 @@ python run.py
 
 去重记录还必须与实际数据修改保持协调。如果先修改数据再写去重记录，中途中断可能导致重试时重复修改。如果先写去重记录再修改数据，中途中断又可能留下“已处理”的标记却未产生实际效果。在单个数据库中，可以将修改操作与去重记录放入同一事务中提交。至于相同键的作用范围、保存期限和参数变更规则，则需由服务端明确约定。<sup>[4]</sup>
 
-> <strong>[实验 2-2：未知结果与回读恢复。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-2_result_recovery/README.md)</strong>
+> <strong>[实验 2-2：未知结果与回读恢复。](../../../code/chapter02/2-2_result_recovery/README.md)</strong>
 >
 > 让行程工具实际保存文件，再故意丢掉返回结果。比较原参数重试与先回读：第一次反馈失败时，文件究竟有没有保存？
 >
 > 将故障改为发生在保存之前，观察相似的失败反馈为什么对应不同状态。回读能够确认文件内容，但不能替代支付、发货等外部服务对幂等操作的支持。
 >
-> 环境准备、运行步骤与结果查看见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-2_result_recovery/README.md)。
+> 环境准备、运行步骤与结果查看见配套[实验指南](../../../code/chapter02/2-2_result_recovery/README.md)。
 
 本章的恢复机制以单次工具调用为单位。如果整个程序意外中断，系统还需要持久化保存任务进度，并在重启后核对哪些操作已经生效，而不能简单地将进程重启等同于把全部操作重新执行一遍。
 
@@ -308,7 +308,7 @@ python run.py
 
 图 2-5 将连接与使用划分为两个阶段：先获取工具定义并完成登记，再在运行时依据模型请求执行调用。前者让模型知晓有哪些工具可用，后者才会真正触发资料读取。
 
-![宿主通过客户端取得资料工具定义并调用服务端读取函数](/how-agentic/assets/chapter02/zh/02-05_MCP%E8%B5%84%E6%96%99%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%85%A5-75fbb12d.svg)
+![宿主通过客户端取得资料工具定义并调用服务端读取函数](../../assets/chapter02/zh/02-05_MCP%E8%B5%84%E6%96%99%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%85%A5-75fbb12d.svg)
 
 <em>图 2-5 通过 MCP 接入资料服务。上行为连接后取得定义并登记，下行为运行时调用工具，两行中的客户端表示同一连接在不同阶段的作用。</em>
 
@@ -369,13 +369,13 @@ with connect_map_service(config) as session:
 
 实际查询时，助手通常先搜索地点名称，凭返回的地点标识查询详情，再依据坐标规划路线。同一个名称可能同时对应景点本体、入口或附近停车场，因此必须先核对地点信息，不能直接采纳第一条搜索结果。路线数据返回后，模型即可据此继续判断并保存行程。
 
-> <strong>[实验 2-3：通过 MCP 查询真实路线。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-3_mcp_connection/README.md)</strong>
+> <strong>[实验 2-3：通过 MCP 查询真实路线。](../../../code/chapter02/2-3_mcp_connection/README.md)</strong>
 >
 > 从杭州龙翔桥地铁站出发，依次前往断桥残雪和平湖秋月。让助手查询准确地点与两段步行路线，给出各段距离、预计时间及总距离，并保存行程。
 >
 > 先核对查询到的是哪个地点，再看路线结果怎样进入最终安排。把其中一站替换成自己的目的地，观察助手是否重新查询。预计时间不包含参观、排队和景区内部步行。
 >
-> 服务配置、运行步骤与结果查看见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-3_mcp_connection/README.md)。
+> 服务配置、运行步骤与结果查看见配套[实验指南](../../../code/chapter02/2-3_mcp_connection/README.md)。
 
 ## 2.5 Agent Skills 与能力组织
 
@@ -413,7 +413,7 @@ description: 整理旅行方案，检查步行距离、返程要求与来源，�
 
 先向模型提供 Skill 的名称与简短用途，确认相关后再读取完整指导，若需深入细节再加载附属资料，这样就能避免每次调用都加载全部说明。这种<strong>渐进式加载</strong>方式控制的是信息何时进入上下文。<sup>[9]</sup> 图 2-6 展示了模型读取指导后继续发起工具请求的过程。
 
-![模型按需读取行程指南，指导进入后续输入，实际操作仍须通过工具请求执行](/how-agentic/assets/chapter02/zh/05_Skill%E5%8A%A0%E8%BD%BD%E4%B8%8E%E9%87%87%E7%94%A8-c3b7edf0.svg)
+![模型按需读取行程指南，指导进入后续输入，实际操作仍须通过工具请求执行](../../assets/chapter02/zh/05_Skill%E5%8A%A0%E8%BD%BD%E4%B8%8E%E9%87%87%E7%94%A8-c3b7edf0.svg)
 
 <em>图 2-6 Skill 的加载与采用。读取 SKILL.md 后，指导作为工具结果进入下一轮输入。模型据此选择后续操作，执行器仍检查实际请求，加载文件本身不会自动保存或回读行程。</em>
 
@@ -469,13 +469,13 @@ python run.py --mcp --skill
 
 若希望同时查询真实步行路线，只需再附加上 `--maps` 参数。实验 2-4 在两组对照中均启用地图能力，仅改变是否提供 Skill，借此检验方法指导是否切实影响了距离核对与路线调整。
 
-> <strong>[实验 2-4：用 Skill 检查步行行程。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-4_skill_adoption/README.md)</strong>
+> <strong>[实验 2-4：用 Skill 检查步行行程。](../../../code/chapter02/2-4_skill_adoption/README.md)</strong>
 >
 > 沿用实验 2-3 从龙翔桥经断桥残雪到平湖秋月的路线，增加“三公里步行上限”，分别在未提供 Skill 和按需加载 Skill 的条件下运行。比较助手是否查询了各段距离、检查总距离，并在超限时重新核对调整后的路线。
 >
 > 先看实际保存的行程，再展开工具交互。出现 `load_skill` 只证明取得了方法，是否采用仍须从产物判断。两次结果也可能都符合要求，不能预设加载 Skill 一定更好。
 >
-> 运行步骤和指导文件的修改方式见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-4_skill_adoption/README.md)。
+> 运行步骤和指导文件的修改方式见配套[实验指南](../../../code/chapter02/2-4_skill_adoption/README.md)。
 
 ## 2.6 工具选择与组合
 
@@ -515,13 +515,13 @@ def discover_tools(names=None):
 
 最后，工具目录必须与实际可用的工具保持同步。本章的工具说明与执行函数均来自同一份登记表。如果对接外部服务，则应及时拉取最新定义，并遵循服务端的更新机制刷新目录，防止模型依据过时说明构造出无效请求。<sup>[6]</sup>
 
-> <strong>[实验 2-5：按需发现旅行工具。](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-5_tool_visibility/README.md)</strong>
+> <strong>[实验 2-5：按需发现旅行工具。](../../../code/chapter02/2-5_tool_visibility/README.md)</strong>
 >
 > 对同一个地图路线任务，分别提供全部工具定义和按需发现入口。由模型自行选择地点查询、步行规划和行程保存工具，比较两次实际产物。
 >
 > 展开交互，查看按需组是否找到了所需工具，多用了哪些发现与加载步骤。先核对路线和保存结果，再结合实际调用与服务报告的用量判断代价，初始定义较短不等于整次任务更省。
 >
-> 环境准备、运行步骤与结果查看见配套[实验指南](https://github.com/datawhalechina/how-agentic/tree/main/code/chapter02/2-5_tool_visibility/README.md)。
+> 环境准备、运行步骤与结果查看见配套[实验指南](../../../code/chapter02/2-5_tool_visibility/README.md)。
 
 ## 2.7 本章小结
 

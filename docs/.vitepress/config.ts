@@ -48,8 +48,8 @@ export default defineConfig({
           { text: 'ComfyUI教程', link: '/comfyui/' },
           { text: 'Palantir FDE', link: '/palantir-fde/' },
           { text: '微信小程序实战', link: '/miniprogram/' },
-          { text: 'Hello-Agents 构建智能体', link: '/hello-agents/' },
-          { text: 'How-Agentic 设计智能体', link: '/how-agentic/' },
+          { text: 'Hello-Agents 智能体实战', link: '/hello-agents/' },
+          { text: 'How-Agentic 智能体设计', link: '/how-agentic/' },
         ],
       },
     ],
@@ -236,6 +236,65 @@ export default defineConfig({
               { text: '常见问题 FAQ', link: '/miniprogram/zh/appendix/faq' },
               { text: '术语表', link: '/miniprogram/zh/appendix/glossary' },
               { text: '课前准备清单', link: '/miniprogram/zh/appendix/prep-checklist' },
+            ]},
+          ],
+        },
+      ],
+      '/hello-agents/': [
+        {
+          text: 'Hello-Agents 从零构建智能体',
+          items: [
+            { text: '课程简介', link: '/hello-agents/zh/' },
+            { text: '前言', link: '/hello-agents/zh/preface' },
+            { text: '第一部分：智能体与语言模型基础', collapsed: true, items: [
+              { text: '第一章 初识智能体', link: '/hello-agents/zh/chapter1/ch1' },
+              { text: '第二章 智能体发展史', link: '/hello-agents/zh/chapter2/ch2' },
+              { text: '第三章 大语言模型基础', link: '/hello-agents/zh/chapter3/ch3' },
+            ]},
+            { text: '第二部分：构建你的大语言模型智能体', collapsed: true, items: [
+              { text: '第四章 智能体经典范式构建', link: '/hello-agents/zh/chapter4/ch4' },
+              { text: '第五章 基于低代码平台的智能体搭建', link: '/hello-agents/zh/chapter5/ch5' },
+              { text: '第六章 框架开发实践', link: '/hello-agents/zh/chapter6/ch6' },
+              { text: '第七章 构建你的Agent框架', link: '/hello-agents/zh/chapter7/ch7' },
+            ]},
+            { text: '第三部分：高级知识扩展', collapsed: true, items: [
+              { text: '第八章 记忆与检索', link: '/hello-agents/zh/chapter8/ch8' },
+              { text: '第九章 上下文工程', link: '/hello-agents/zh/chapter9/ch9' },
+              { text: '第十章 智能体通信协议', link: '/hello-agents/zh/chapter10/ch10' },
+              { text: '第十一章 Agentic-RL', link: '/hello-agents/zh/chapter11/ch11' },
+              { text: '第十二章 智能体性能评估', link: '/hello-agents/zh/chapter12/ch12' },
+            ]},
+            { text: '第四部分：综合案例进阶', collapsed: true, items: [
+              { text: '第十三章 智能旅行助手', link: '/hello-agents/zh/chapter13/ch13' },
+              { text: '第十四章 自动化深度研究智能体', link: '/hello-agents/zh/chapter14/ch14' },
+              { text: '第十五章 构建赛博小镇', link: '/hello-agents/zh/chapter15/ch15' },
+            ]},
+            { text: '第五部分：毕业设计及未来展望', collapsed: true, items: [
+              { text: '第十六章 毕业设计', link: '/hello-agents/zh/chapter16/ch16' },
+            ]},
+          ],
+        },
+      ],
+      '/how-agentic/': [
+        {
+          text: 'How-Agentic 从零设计智能体',
+          items: [
+            { text: '课程简介', link: '/how-agentic/' },
+            { text: '前言', link: '/how-agentic/zh/preface' },
+            { text: '上篇：智能体基础', collapsed: true, items: [
+              { text: '第 1 章 认识智能体', link: '/how-agentic/zh/part01/chapter01' },
+              { text: '第 2 章 工具与执行', link: '/how-agentic/zh/part01/chapter02' },
+              { text: '第 3 章 理解上下文', link: '/how-agentic/zh/part01/chapter03' },
+              { text: '第 4 章 知识与记忆', link: '/how-agentic/zh/part01/chapter04' },
+            ]},
+            { text: '下篇：专题设计与实践', collapsed: true, items: [
+              { text: '下篇导读', link: '/how-agentic/zh/part02/introduction' },
+              { text: '第 5 章 智能体记忆', link: '/how-agentic/zh/part02/chapter05' },
+              { text: '第 6 章 多智能体协作', link: '/how-agentic/zh/part02/chapter06' },
+              { text: '第 7 章 自进化智能体', link: '/how-agentic/zh/part02/chapter07' },
+              { text: '第 8 章 Agentic RL', link: '/how-agentic/zh/part02/chapter08' },
+              { text: '第 9 章 具身智能体', link: '/how-agentic/zh/part02/chapter09' },
+              { text: '第 10 章 Agent Infra', link: '/how-agentic/zh/part02/chapter10' },
             ]},
           ],
         },
