@@ -336,6 +336,52 @@ export default defineConfig({
           ],
         },
       ],
+      '/how-agentic/': [
+        {
+          text: 'How-Agentic：从零开始设计智能体',
+          items: [
+            { text: '课程简介', link: '/how-agentic/' },
+            { text: '上篇：智能体基础', collapsed: true, items: [
+              { text: '第 1 章 认识智能体', link: '/how-agentic/zh/part01/chapter01' },
+              { text: '第 2 章 工具与执行', link: '/how-agentic/zh/part01/chapter02' },
+              { text: '第 3 章 理解上下文', link: '/how-agentic/zh/part01/chapter03' },
+              { text: '第 4 章 知识与记忆', link: '/how-agentic/zh/part01/chapter04' },
+            ]},
+            { text: '下篇：专题设计与实践', collapsed: true, items: [
+              { text: '下篇导读', link: '/how-agentic/zh/part02/introduction' },
+              { text: '第 5 章 智能体记忆', link: '/how-agentic/zh/part02/chapter05' },
+              { text: '第 6 章 多智能体协作', link: '/how-agentic/zh/part02/chapter06' },
+              { text: '第 7 章 自进化智能体', link: '/how-agentic/zh/part02/chapter07' },
+              { text: '第 8 章 Agentic RL', link: '/how-agentic/zh/part02/chapter08' },
+              { text: '第 9 章 具身智能体', link: '/how-agentic/zh/part02/chapter09' },
+              { text: '第 10 章 Agent Infra', link: '/how-agentic/zh/part02/chapter10' },
+            ]},
+          ],
+        },
+      ],
+      '/hello-agents/': [
+        {
+          text: 'Hello-Agents：从零开始构建智能体',
+          items: [
+            { text: '课程简介', link: '/hello-agents/' },
+            { text: '第一部分：智能体基础', collapsed: true, items: [
+              { text: '第 1 章 初识智能体', link: '/hello-agents/zh/chapter1/第一章%20初识智能体' },
+              { text: '第 2 章 智能体发展史', link: '/hello-agents/zh/chapter2/第二章%20智能体发展史' },
+              { text: '第 3 章 大语言模型基础', link: '/hello-agents/zh/chapter3/第三章%20大语言模型基础' },
+            ]},
+            { text: '第二部分：构建智能体', collapsed: true, items: [
+              { text: '第 4 章 经典范式构建', link: '/hello-agents/zh/chapter4/第四章%20智能体经典范式构建' },
+              { text: '第 5 章 低代码平台搭建', link: '/hello-agents/zh/chapter5/第五章%20基于低代码平台的智能体搭建' },
+              { text: '第 6 章 框架开发实践', link: '/hello-agents/zh/chapter6/第六章%20框架开发实践' },
+              { text: '第 7 章 构建你的 Agent 框架', link: '/hello-agents/zh/chapter7/第七章%20构建你的Agent框架' },
+            ]},
+            { text: '第三部分：高级扩展', collapsed: true, items: [
+              { text: '第 8 章 记忆与检索', link: '/hello-agents/zh/chapter8/第八章%20记忆与检索' },
+              { text: '第 9 章 上下文工程', link: '/hello-agents/zh/chapter9/第九章%20上下文工程' },
+            ]},
+          ],
+        },
+      ],
     },
     footer: {
       message: 'Released under the MIT License.',
