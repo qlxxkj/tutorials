@@ -312,6 +312,30 @@ export default defineConfig({
           ],
         },
       ],
+      '/how-agentic/': [
+        {
+          text: 'How-Agentic 从零设计智能体',
+          items: [
+            { text: '课程简介', link: '/how-agentic/' },
+            { text: '前言', link: '/how-agentic/zh/preface' },
+            { text: '上篇：智能体基础', collapsed: true, items: [
+              { text: '第 1 章 认识智能体', link: '/how-agentic/zh/part01/chapter01' },
+              { text: '第 2 章 工具与执行', link: '/how-agentic/zh/part01/chapter02' },
+              { text: '第 3 章 理解上下文', link: '/how-agentic/zh/part01/chapter03' },
+              { text: '第 4 章 知识与记忆', link: '/how-agentic/zh/part01/chapter04' },
+            ]},
+            { text: '下篇：专题设计与实践', collapsed: true, items: [
+              { text: '下篇导读', link: '/how-agentic/zh/part02/introduction' },
+              { text: '第 5 章 智能体记忆', link: '/how-agentic/zh/part02/chapter05' },
+              { text: '第 6 章 多智能体协作', link: '/how-agentic/zh/part02/chapter06' },
+              { text: '第 7 章 自进化智能体', link: '/how-agentic/zh/part02/chapter07' },
+              { text: '第 8 章 Agentic RL', link: '/how-agentic/zh/part02/chapter08' },
+              { text: '第 9 章 具身智能体', link: '/how-agentic/zh/part02/chapter09' },
+              { text: '第 10 章 Agent Infra', link: '/how-agentic/zh/part02/chapter10' },
+            ]},
+          ],
+        },
+      ],
     },
     footer: {
       message: 'Released under the MIT License.',
